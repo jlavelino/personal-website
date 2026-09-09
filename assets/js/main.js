@@ -259,3 +259,177 @@ if (backTop) {
     setInterval(tick, 85);
   }
 })();
+
+// Unified Project Gallery Lightbox (AlignMate & InfraTrack)
+(function initProjectLightbox() {
+  const galleries = {
+    alignmate: {
+      name: 'AlignMate — ROTC Posture Assessment',
+      images: [
+        { src: 'assets/images/AlignMate/1.png', caption: 'Tactical Station Login Screen' },
+        { src: 'assets/images/AlignMate/2.png', caption: 'Cadet Recruit Enlistment Form' },
+        { src: 'assets/images/AlignMate/3.png', caption: 'Marching Pose Evaluation — 90% Excellent' },
+        { src: 'assets/images/AlignMate/4.png', caption: 'Salutation Pose Assessment — 81% Good' },
+        { src: 'assets/images/AlignMate/5.png', caption: 'Attention Pose Assessment — 97% Excellent' },
+      ]
+    },
+    infratrack: {
+      name: 'InfraTrack — University Construction Monitoring',
+      images: [
+        { src: 'assets/images/InfraTrack/1.png', caption: 'Infrastructure Projects Overview & Status Filter' },
+        { src: 'assets/images/InfraTrack/2.png', caption: 'Project Milestones, Progress (28%) & Variation Orders' },
+        { src: 'assets/images/InfraTrack/3.png', caption: 'New Project Proposal & Budget Allocation Form' },
+        { src: 'assets/images/InfraTrack/4.png', caption: 'Project Discussion, Architect Remarks & Activity Feed' },
+      ]
+    }
+  };
+
+  const lb        = document.getElementById('projectLightbox') || document.getElementById('alignmateLightbox');
+  const backdrop  = document.getElementById('lbBackdrop');
+  const closeBtn  = document.getElementById('lbClose');
+  const prevBtn   = document.getElementById('lbPrev');
+  const nextBtn   = document.getElementById('lbNext');
+  const mainImg   = document.getElementById('lbMainImg');
+  const idxLabel  = document.getElementById('lbIdx');
+  const nameLabel = document.getElementById('lbName');
+  const captionEl = document.getElementById('lbCaption');
+  const thumbsBox = document.getElementById('lbThumbs');
+
+  if (!lb) return;
+
+  let activeGallery = null;
+  let currentIdx = 0;
+  let lastFocused = null;
+
+  function renderThumbs(items) {
+    if (!thumbsBox) return;
+    thumbsBox.innerHTML = '';
+    items.forEach((item, i) => {
+      const thumb = document.createElement('img');
+      thumb.src = item.src;
+      thumb.alt = item.caption || `Screenshot ${i + 1}`;
+      thumb.className = 'lb-thumb' + (i === 0 ? ' active' : '');
+      thumb.dataset.idx = String(i);
+      thumb.addEventListener('click', () => setImage(i));
+      thumbsBox.appendChild(thumb);
+    });
+  }
+
+  function setImage(idx) {
+    if (!activeGallery) return;
+    const items = activeGallery.images;
+    currentIdx = (idx + items.length) % items.length;
+    const item = items[currentIdx];
+
+    mainImg.classList.add('fade');
+    setTimeout(() => {
+      mainImg.src = item.src;
+      mainImg.alt = item.caption || activeGallery.name;
+      if (idxLabel) {
+        idxLabel.textContent =
+          String(currentIdx + 1).padStart(2, '0') + ' / ' + String(items.length).padStart(2, '0');
+      }
+      if (captionEl) {
+        captionEl.textContent = item.caption || '';
+      }
+      if (thumbsBox) {
+        thumbsBox.querySelectorAll('.lb-thumb').forEach((t, i) => {
+          t.classList.toggle('active', i === currentIdx);
+          if (i === currentIdx) {
+            t.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        });
+      }
+      mainImg.classList.remove('fade');
+    }, 150);
+  }
+
+  function openGallery(key, startIdx = 0) {
+    const gallery = galleries[key];
+    if (!gallery || !gallery.images.length) return;
+
+    activeGallery = gallery;
+    currentIdx = startIdx;
+    lastFocused = document.activeElement;
+
+    if (nameLabel) nameLabel.textContent = gallery.name;
+    renderThumbs(gallery.images);
+
+    const firstItem = gallery.images[currentIdx];
+    mainImg.src = firstItem.src;
+    mainImg.alt = firstItem.caption || gallery.name;
+    if (idxLabel) {
+      idxLabel.textContent =
+        String(currentIdx + 1).padStart(2, '0') + ' / ' + String(gallery.images.length).padStart(2, '0');
+    }
+    if (captionEl) {
+      captionEl.textContent = firstItem.caption || '';
+    }
+
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeGallery() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    if (lastFocused && typeof lastFocused.focus === 'function') {
+      lastFocused.focus();
+    }
+  }
+
+  // Bind triggers strictly to the "View Screenshots" preview button
+  const alignmateTrigger = document.getElementById('alignmateGalleryTrigger');
+  if (alignmateTrigger) {
+    alignmateTrigger.addEventListener('click', e => {
+      e.stopPropagation();
+      openGallery('alignmate', 0);
+    });
+    alignmateTrigger.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openGallery('alignmate', 0);
+      }
+    });
+  }
+
+  const infratrackTrigger = document.getElementById('infratrackGalleryTrigger');
+  if (infratrackTrigger) {
+    infratrackTrigger.addEventListener('click', e => {
+      e.stopPropagation();
+      openGallery('infratrack', 0);
+    });
+    infratrackTrigger.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openGallery('infratrack', 0);
+      }
+    });
+  }
+
+  if (backdrop) backdrop.addEventListener('click', closeGallery);
+  if (closeBtn) closeBtn.addEventListener('click', closeGallery);
+  if (prevBtn) prevBtn.addEventListener('click', () => setImage(currentIdx - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => setImage(currentIdx + 1));
+
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeGallery();
+    if (e.key === 'ArrowLeft') setImage(currentIdx - 1);
+    if (e.key === 'ArrowRight') setImage(currentIdx + 1);
+  });
+
+  // Touch swipe
+  let touchStartX = 0;
+  lb.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+
+  lb.addEventListener('touchend', e => {
+    const deltaX = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(deltaX) > 45) {
+      deltaX < 0 ? setImage(currentIdx + 1) : setImage(currentIdx - 1);
+    }
+  }, { passive: true });
+})();

@@ -4,11 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jhon Leovil Avelino — Full Stack Developer</title>
+  <title>Jhon Leovil Avelino — Personal Website</title>
   <script src="assets/js/theme.js"></script>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap"
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -388,7 +389,8 @@
                     target="_blank" rel="noopener" class="t-link-icon"><i class="bi bi-link-45deg"></i></a></div>
                 <ul class="t-list">
                   <li>A stylesheet language for describing the presentation of HTML or XML documents.</li>
-                  <li>Controls layout, colors, fonts, and overall appearance for a more visually appealing experience.</li>
+                  <li>Controls layout, colors, fonts, and overall appearance for a more visually appealing experience.
+                  </li>
                 </ul>
               </div>
               <div class="t-item stagger-item">
@@ -437,51 +439,124 @@
       <div class="term-body">
         <div class="cmd"><span class="p">$</span> ls -la ./projects --preview</div>
         <div class="proj-grid">
+          <!-- CARD 01: GIYA -->
           <div class="proj-card stagger-item">
-            <div class="proj-preview" style="background:linear-gradient(135deg,#0f2e22,#163d2c);">
-              <span class="proj-idx-mark">01</span>GIYA.3D
+            <div class="proj-card-bar">
+              <div class="proj-card-dots">
+                <span class="dot dot--red"></span>
+                <span class="dot dot--yellow"></span>
+                <span class="dot dot--green"></span>
+              </div>
+              <span class="proj-card-sys">01 // GIYA.SYS</span>
+              <span class="proj-card-status"><span class="pulse-dot"></span>CAMPUS 3D</span>
             </div>
-            <div class="proj-body">
-              <div class="proj-name">GIYA — Interactive 3D Campus Map</div>
-              <div class="proj-desc">Interactive 3D campus mapping app with Three.js and GLB building models, backed by
-                Supabase.</div>
-              <div class="proj-tags"><span class="tag">Three.js</span><span class="tag">Supabase</span><span
-                  class="tag">3D Web</span></div>
-            </div>
-          </div>
-          <div class="proj-card stagger-item">
-            <div class="proj-preview" style="background:linear-gradient(135deg,#1a2540,#243259);">
-              <span class="proj-idx-mark">02</span>ALIGNMATE.APP
+            <div class="proj-preview proj-preview--blueprint">
+              <div class="blueprint-grid"></div>
+              <div class="blueprint-content">
+                <span class="bp-icon"><i class="bi bi-box"></i></span>
+                <span class="bp-title">GIYA.3D</span>
+                <span class="bp-sub">Interactive Campus Model</span>
+              </div>
             </div>
             <div class="proj-body">
               <div class="proj-name">
-                <span>AlignMate — Posture Assessment</span>
-                <a href="https://alignmate-commission.vercel.app/" target="_blank" rel="noopener noreferrer" class="proj-btn" id="alignmateLiveBtn">
+                <div class="proj-title-wrap">
+                  <span class="proj-prefix">&gt;</span>
+                  <span class="proj-title-text">GIYA — Interactive 3D Campus Map</span>
+                </div>
+              </div>
+              <div class="proj-desc">Interactive 3D campus mapping application with Three.js and custom GLB building models, backed by Supabase.</div>
+              <div class="proj-tags">
+                <span class="tag tag--three"><i class="bi bi-box"></i> Three.js</span>
+                <span class="tag tag--db"><i class="bi bi-database"></i> Supabase</span>
+                <span class="tag tag--3d"><i class="bi bi-badge-3d"></i> 3D Web</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD 02: ALIGNMATE -->
+          <div class="proj-card stagger-item" id="alignmateCard">
+            <div class="proj-card-bar">
+              <div class="proj-card-dots">
+                <span class="dot dot--red"></span>
+                <span class="dot dot--yellow"></span>
+                <span class="dot dot--green"></span>
+              </div>
+              <span class="proj-card-sys">02 // ALIGNMATE.SYS</span>
+              <span class="proj-card-status"><span class="pulse-dot"></span>ROTC AI</span>
+            </div>
+            <div class="proj-preview proj-preview--clickable" id="alignmateGalleryTrigger" role="button" tabindex="0" aria-label="View AlignMate gallery" title="Click to view screenshots">
+              <div class="proj-img-frame">
+                <img src="assets/images/AlignMate/AlignMate_home.png" alt="AlignMate App Preview" class="proj-img">
+              </div>
+              <div class="proj-preview-overlay">
+                <div class="overlay-badge">
+                  <i class="bi bi-arrows-fullscreen"></i>
+                  <span>VIEW SCREENSHOTS</span>
+                </div>
+              </div>
+            </div>
+            <div class="proj-body">
+              <div class="proj-name">
+                <div class="proj-title-wrap">
+                  <span class="proj-prefix">&gt;</span>
+                  <span class="proj-title-text">AlignMate — Posture Assessment</span>
+                </div>
+                <a href="https://alignmate-commission.vercel.app/" target="_blank" rel="noopener noreferrer"
+                  class="proj-btn" id="alignmateLiveBtn">
                   <span>Live Demo</span>
                   <i class="bi bi-box-arrow-up-right"></i>
                 </a>
               </div>
-              <div class="proj-desc">Mobile app for ROTC cadet posture evaluation using AI pose estimation and scoring.
+              <div class="proj-desc">Mobile app for ROTC cadet posture evaluation using YOLOv8 AI pose estimation, real-time feedback, and military scoring.</div>
+              <div class="proj-tags">
+                <span class="tag tag--react"><i class="bi bi-code-square"></i> React/Vite</span>
+                <span class="tag tag--ai"><i class="bi bi-cpu"></i> YOLOv8 Pose</span>
+                <span class="tag tag--db"><i class="bi bi-database"></i> Supabase</span>
               </div>
-              <div class="proj-tags"><span class="tag">React/Vite</span><span class="tag">YOLOv8 Pose</span><span
-                  class="tag">Supabase</span></div>
             </div>
           </div>
-          <div class="proj-card stagger-item">
-            <div class="proj-preview" style="background:linear-gradient(135deg,#3a2a15,#4d3818);">
-              <span class="proj-idx-mark">03</span>INFRATRACK.SYS
+
+          <!-- CARD 03: INFRATRACK -->
+          <div class="proj-card stagger-item" id="infratrackCard">
+            <div class="proj-card-bar">
+              <div class="proj-card-dots">
+                <span class="dot dot--red"></span>
+                <span class="dot dot--yellow"></span>
+                <span class="dot dot--green"></span>
+              </div>
+              <span class="proj-card-sys">03 // INFRATRACK.SYS</span>
+              <span class="proj-card-status"><span class="pulse-dot"></span>INFRA MONITOR</span>
+            </div>
+            <div class="proj-preview proj-preview--clickable" id="infratrackGalleryTrigger" role="button" tabindex="0" aria-label="View InfraTrack gallery" title="Click to view screenshots">
+              <div class="proj-img-frame">
+                <img src="assets/images/InfraTrack/InfraTrack_home.png" alt="InfraTrack App Preview" class="proj-img">
+              </div>
+              <div class="proj-preview-overlay">
+                <div class="overlay-badge">
+                  <i class="bi bi-arrows-fullscreen"></i>
+                  <span>VIEW SCREENSHOTS</span>
+                </div>
+              </div>
             </div>
             <div class="proj-body">
               <div class="proj-name">
-                <span>InfraTrack — Project Tracker</span>
-                <a href="https://ecopms-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="proj-btn" id="infratrackLiveBtn">
+                <div class="proj-title-wrap">
+                  <span class="proj-prefix">&gt;</span>
+                  <span class="proj-title-text">InfraTrack — Project Tracker</span>
+                </div>
+                <a href="https://ecopms-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="proj-btn"
+                  id="infratrackLiveBtn">
                   <span>Live Demo</span>
                   <i class="bi bi-box-arrow-up-right"></i>
                 </a>
               </div>
-              <div class="proj-desc">Infrastructure monitoring dashboard for university construction projects, with
-                budget and timeline tracking.</div>
-              <div class="proj-tags"><span class="tag">Supabase</span><span class="tag">Vercel</span></div>
+              <div class="proj-desc">Infrastructure monitoring dashboard for university construction projects, with budget tracking, variation orders, and timeline analytics.</div>
+              <div class="proj-tags">
+                <span class="tag tag--db"><i class="bi bi-database"></i> Supabase</span>
+                <span class="tag tag--cloud"><i class="bi bi-cloud-check"></i> Vercel</span>
+                <span class="tag tag--dashboard"><i class="bi bi-graph-up"></i> Analytics</span>
+              </div>
             </div>
           </div>
         </div>
@@ -540,6 +615,29 @@
     © <span id="year">2026</span> jhon.avelino — built with care, running on coffee<span class="cursor"
       style="margin-left:6px;height:12px;"></span>
   </footer>
+
+  <!-- PROJECT GALLERY LIGHTBOX -->
+  <div class="lightbox" id="projectLightbox" role="dialog" aria-modal="true" aria-label="Project Gallery">
+    <div class="lb-backdrop" id="lbBackdrop"></div>
+    <div class="lb-panel">
+      <div class="lb-header">
+        <div class="lb-title">
+          <span class="lb-idx" id="lbIdx">01 / 04</span>
+          <span class="lb-name" id="lbName">Project — Screenshots</span>
+        </div>
+        <button class="lb-close" id="lbClose" aria-label="Close gallery">✕</button>
+      </div>
+      <div class="lb-stage">
+        <button class="lb-arrow lb-arrow--prev" id="lbPrev" aria-label="Previous">‹</button>
+        <div class="lb-img-wrap">
+          <img src="" alt="" class="lb-img" id="lbMainImg">
+        </div>
+        <button class="lb-arrow lb-arrow--next" id="lbNext" aria-label="Next">›</button>
+      </div>
+      <div class="lb-caption" id="lbCaption"></div>
+      <div class="lb-thumbs" id="lbThumbs"></div>
+    </div>
+  </div>
 
   <script src="assets/js/main.js"></script>
 
