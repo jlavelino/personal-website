@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jhon Leovil Avelino — Full Stack Developer</title>
+  <script src="assets/js/theme.js"></script>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Press+Start+2P&family=Silkscreen:wght@400;700&family=VT323&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+  <div id="bootScreen">
+    <div class="boot-box">
+      <div class="boot-line" style="animation-delay:.1s">&gt; booting personal_site.exe</div>
+      <div class="boot-line" style="animation-delay:.4s">&gt; loading design assets <span class="ok">OK</span></div>
+      <div class="boot-line" style="animation-delay:.7s">&gt; loading dev skills <span class="ok">OK</span></div>
+      <div class="boot-line" style="animation-delay:1.0s">&gt; establishing connection <span class="ok">OK</span></div>
+      <div class="boot-bar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="scanlines"></div>
+  <div class="vignette"></div>
+
+  <button id="backTop" aria-label="Back to top">↑</button>
+
+  <nav>
+    <div class="nav-inner">
+      <div class="logo"><span class="dot"></span>jhon.avelino</div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">home</a>
+        <a href="#skills">skills</a>
+        <a href="#about">about</a>
+        <a href="#resume">resume</a>
+        <a href="#portfolio">portfolio</a>
+        <a href="#contact">contact</a>
+      </div>
+      <div class="nav-status"><span class="pulse"></span>available for work</div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle light mode" title="Toggle light mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div class="card-stack">
+        <div class="card-glow"></div>
+        <div class="card-shadow s1"></div>
+        <div class="card-shadow s2"></div>
+        <div class="card-main">
+          <div class="card-status"><span class="dot"></span>online</div>
+          <div class="card-logo">
+            <div class="glyphs">
+              <div class="g on"></div>
+              <div class="g"></div>
+              <div class="g on"></div>
+              <div class="g on"></div>
+            </div>
+            jhon.avelino
+          </div>
+          <h1 class="hero-title">Designer Soul.<br><span class="accent-line">Developer Brain.</span></h1>
+          <div class="prompt-line">
+            <span class="chevron">&gt;</span> <span id="typedText"></span><span class="cursor"></span>
+          </div>
+          <p class="hero-sub">IT graduate and full-stack developer from Butuan City, Philippines, building web and
+            mobile applications with React, Vue.js, and Supabase.</p>
+          <div class="hero-cta">
+            <a href="#portfolio" class="btn btn-primary">view portfolio →</a>
+            <a href="#contact" class="btn btn-ghost">get in touch</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAREER HEATMAP PANEL (RIGHT SIDE) -->
+      <div class="hero-pipeline-wrapper">
+        <div class="daily-log-panel">
+          <div class="dl-corner dl-tl"></div>
+          <div class="dl-corner dl-br"></div>
+
+          <div class="dl-header">
+            <span class="dl-index">05</span>
+            <span class="dl-name">jhon.avelino</span>
+            <span class="dl-subtitle">career log</span>
+            <div class="dl-divider"></div>
+            <div class="dl-branch"><span class="dl-dot"></span>on main</div>
+          </div>
+
+          <div class="dl-heatmap-section">
+            <div class="dl-heatmap-label">growth activity — since 2018</div>
+            <div class="dl-heatmap" id="career-heatmap"></div>
+          </div>
+
+          <div class="dl-footer">
+            <span class="dl-footer-stat"><b>2</b> roles held &nbsp;·&nbsp; <b>4</b> certifications earned</span>
+            <a class="dl-footer-link" href="#resume">view full resume →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="term reveal">
+      <div class="term-bar">
+        <span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span>
+        <span class="term-path">~/skills</span>
+      </div>
+      <div class="term-body">
+        <div class="cmd"><span class="p">$</span> ls -la ./skills --sort=proficiency</div>
+        <div class="skill-grid">
+          <div class="skill-cell stagger-item">
+            <div class="cat">FRONTEND</div>
+            <div class="skill-item">
+              <div class="skill-row"><span class="skill-name">HTML / CSS</span><span class="skill-pct">95%</span></div>
+              <div class="skill-bar" style="--pct:95%">
+                <div class="fill"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span class="skill-name">Bootstrap</span><span class="skill-pct">90%</span></div>
+              <div class="skill-bar" style="--pct:90%">
+                <div class="fill"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span class="skill-name">JavaScript</span><span class="skill-pct">88%</span></div>
+              <div class="skill-bar" style="--pct:88%">
+                <div class="fill"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span class="skill-name">React</span><span class="skill-pct">85%</span></div>
+              <div class="skill-bar" style="--pct:85%">
+                <div class="fill"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span class="skill-name">Vue.js</span><span class="skill-pct">80%</span></div>
+              <div class="skill-bar" style="--pct:80%">
+                <div class="fill"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skill-cell stagger-item">
+            <div class="cat">BACKEND &amp; DATA</div>
+            <div class="skill-item">
+              <div class="skill-row"><span class="skill-name">Python</span><span class="skill-pct">85%</span></div>
+              <div class="skill-bar" style="--pct:70%">
+                <div class="fill"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span class="skill-name">Supabase</span><span class="skill-pct">85%</span></div>
+              <div class="skill-bar" style="--pct:85%">
+                <div class="fill"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span class="skill-name">PostgreSQL</span><span class="skill-pct">78%</span></div>
+              <div class="skill-bar" style="--pct:78%">
+                <div class="fill"></div>
+              </div>
+            </div>
+          </div>
+          <div class="skill-cell stagger-item">
+            <div class="cat">TOOLS & DEPLOYMENT</div>
+            <div class="skill-item">
+              <div class="skill-row"><span class="skill-name">Git / GitHub</span><span class="skill-pct">95%</span>
+              </div>
+              <div class="skill-bar" style="--pct:95%">
+                <div class="fill"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-row"><span class="skill-name">Vercel</span><span class="skill-pct">90%</span></div>
+              <div class="skill-bar" style="--pct:90%">
+                <div class="fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-outro">
+          <div class="cmd outro-cmd stagger-item"><span class="p">$</span> echo "10 skills · 3 categories · always
+            learning"</div>
+          <div class="outro-output stagger-item">10 skills · 3 categories · always learning</div>
+          <div class="outro-prompt stagger-item"><span class="p">$</span> <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="term reveal">
+      <div class="term-bar term-bar--tabs">
+        <div class="tab"><span class="tab-dot"></span>about.txt</div>
+        <div class="term-bar-actions">
+          <span class="win-btn">–</span><span class="win-btn">▢</span><span class="win-btn close">×</span>
+        </div>
+      </div>
+      <div class="term-body">
+        <div class="cmd"><span class="p">$</span> cat about.txt</div>
+        <div class="about-grid">
+          <div class="about-photo-wrap">
+            <img src="assets/images/formal_picture.jpeg" alt="Portrait of Jhon Leovil Avelino" class="about-photo">
+          </div>
+          <div class="about-text">
+            <p>I'm <span class="highlight">Jhon Leovil Avelino</span>, an Information Technology graduate from Caraga
+              State University based in Butuan City, Philippines. I build full-stack web and mobile applications, from
+              database schema to the interface people actually touch.</p>
+            <p>My recent work spans interactive 3D web experiences, AI-assisted mobile apps, and infrastructure-tracking
+              dashboards — usually with TypeScipt, Vue.js, and Supabase holding it all together.</p>
+            <p>I'm <span class="highlight">strong on problem-solving, teamwork, and adaptability</span>, and I'm
+              actively looking for opportunities to grow as a developer.</p>
+          </div>
+          <div class="about-info">
+            <div class="whoami">
+              <div class="l"><span class="b">{</span></div>
+              <div class="l">&nbsp;&nbsp;<span class="k">"name"</span>: <span class="s">"Jhon Leovil Avelino"</span>,
+              </div>
+              <div class="l">&nbsp;&nbsp;<span class="k">"role"</span>: <span class="s">"Full Stack Developer"</span>,
+              </div>
+              <div class="l">&nbsp;&nbsp;<span class="k">"location"</span>: <span class="s">"Butuan City, PH"</span>,
+              </div>
+              <div class="l">&nbsp;&nbsp;<span class="k">"education"</span>: <span class="s">"BSIT"</span>,</div>
+              <div class="l">&nbsp;&nbsp;<span class="k">"available"</span>: <span style="color:#82aaff">true</span>
+              </div>
+              <div class="l"><span class="b">}</span></div>
+            </div>
+            <div class="stat-list">
+              <div class="stat-row stagger-item"><span class="k2">focus</span><span class="v">full stack web +
+                  mobile</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Traits / Stats -->
+        <div class="about-stats-divider"></div>
+        <div class="about-stats-grid">
+          <div class="about-stat-item stagger-item">
+            <div class="stat-icon-circle"><i class="bi bi-person-lines-fill"></i></div>
+            <div class="stat-label">Multitasking</div>
+          </div>
+          <div class="about-stat-item stagger-item">
+            <div class="stat-icon-circle"><i class="bi bi-lightbulb-fill"></i></div>
+            <div class="stat-label">Critical Thinker</div>
+          </div>
+          <div class="about-stat-item stagger-item">
+            <div class="stat-icon-circle"><i class="bi bi-headset"></i></div>
+            <div class="stat-label">Good Listener</div>
+          </div>
+          <div class="about-stat-item stagger-item">
+            <div class="stat-icon-circle"><i class="bi bi-people"></i></div>
+            <div class="stat-label">Approachable</div>
+          </div>
+          <div class="about-stat-item stagger-item">
+            <div class="stat-icon-circle"><i class="bi bi-person-arms-up"></i></div>
+            <div class="stat-label">Resilient</div>
+          </div>
+          <div class="about-stat-item stagger-item">
+            <div class="stat-icon-circle"><i class="bi bi-award-fill"></i></div>
+            <div class="stat-label">Efficient</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume">
+    <div class="term reveal">
+      <div class="term-bar term-bar--git">
+        <span class="git-branch"><span class="ic">⎇</span> career</span>
+        <span class="git-badge">10 entries</span>
+        <span class="term-path">~/resume</span>
+      </div>
+      <div class="term-body">
+        <div class="cmd"><span class="p">$</span> git log --oneline --graph career</div>
+
+        <div class="resume-grid">
+          <div class="res-col">
+            <div class="cert-label">PROFESSIONAL EXPERIENCE</div>
+            <div class="timeline">
+              <div class="t-item stagger-item">
+                <div class="t-date">May 2026 — Aug 2026</div>
+                <div class="t-role">IT Intern (Lead Developer)</div>
+                <div class="t-org">GIYA — Interactive 3D Campus Map</div>
+                <ul class="t-list">
+                  <li>Built an interactive 3D campus mapping application using Three.js.</li>
+                  <li>Integrated GLB building models and Supabase-backed building data with responsive, interactive
+                    visualization.</li>
+                </ul>
+              </div>
+              <div class="t-item stagger-item">
+                <div class="t-date">Oct 2025 — Mar 2026</div>
+                <div class="t-role">Thesis — Back-end Developer</div>
+                <div class="t-org">AlignMate — Mobile Posture Assessment App</div>
+                <ul class="t-list">
+                  <li>Built a mobile app helping ROTC cadets evaluate and improve posture during drills.</li>
+                  <li>Applied AI pose estimation (YOLOv8 Pose, MoveNet) with posture scoring, cadet profiles, and report
+                    generation using React/Vite and Supabase.</li>
+                </ul>
+              </div>
+              <div class="t-item stagger-item">
+                <div class="t-date">May 2025 — Aug 2025</div>
+                <div class="t-role">Back-end Developer</div>
+                <div class="t-org">InfraTrack — Project Tracker</div>
+                <ul class="t-list">
+                  <li>Developed an infrastructure management and monitoring system for Caraga State University's
+                    Engineering and Construction Office.</li>
+                  <li>Built dashboards for project status, budgets, contractors, and timelines; used Supabase for data
+                    and Vercel for deployment.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="res-col">
+            <div class="cert-label">EDUCATION</div>
+            <div class="timeline">
+              <div class="t-item stagger-item">
+                <div class="t-date">2021 — 2026</div>
+                <div class="t-role">B.S. Information Technology</div>
+                <div class="t-org">Caraga State University — Ampayon, Butuan City</div>
+                <ul class="t-list">
+                  <li>Hands-on coursework and projects in web development, mobile app development, and database
+                    management.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cert-label cert-label--spaced">CERTIFICATIONS</div>
+            <div class="timeline">
+              <div class="t-item stagger-item">
+                <div class="t-date">January 14, 2018</div>
+                <div class="t-role">Computer Literacy Course <a
+                    href="https://drive.google.com/file/d/1bk4WRs2dfEjReUjZW92gE1dhJAF8wUVQ/view?usp=drive_link"
+                    target="_blank" rel="noopener" class="t-link-icon"><i class="bi bi-link-45deg"></i></a></div>
+                <ul class="t-list">
+                  <li>Is a valuable resource for anyone looking to navigate the digital landscape effectively.</li>
+                </ul>
+              </div>
+              <div class="t-item stagger-item">
+                <div class="t-date">June 19, 2024</div>
+                <div class="t-role">Introduction to SQL <a
+                    href="https://drive.google.com/file/d/1bipteyqouQ-uGKm7_3sn8YxBdCyvF13k/view?usp=drive_link"
+                    target="_blank" rel="noopener" class="t-link-icon"><i class="bi bi-link-45deg"></i></a></div>
+                <ul class="t-list">
+                  <li>A standardized programming language used for managing and manipulating relational databases.</li>
+                  <li>Covers querying, updating, inserting, and deleting records.</li>
+                </ul>
+              </div>
+              <div class="t-item stagger-item">
+                <div class="t-date">August 24, 2024</div>
+                <div class="t-role">Introduction to HTML <a
+                    href="https://drive.google.com/file/d/1bipteyqouQ-uGKm7_3sn8YxBdCyvF13k/view?usp=drive_link"
+                    target="_blank" rel="noopener" class="t-link-icon"><i class="bi bi-link-45deg"></i></a></div>
+                <ul class="t-list">
+                  <li>The standard markup language used to create and design web pages.</li>
+                  <li>Structures content so browsers can display text, images, and other elements.</li>
+                </ul>
+              </div>
+              <div class="t-item stagger-item">
+                <div class="t-date">August 29, 2024</div>
+                <div class="t-role">Introduction to CSS <a
+                    href="https://drive.google.com/file/d/1bipteyqouQ-uGKm7_3sn8YxBdCyvF13k/view?usp=drive_link"
+                    target="_blank" rel="noopener" class="t-link-icon"><i class="bi bi-link-45deg"></i></a></div>
+                <ul class="t-list">
+                  <li>A stylesheet language for describing the presentation of HTML or XML documents.</li>
+                  <li>Controls layout, colors, fonts, and overall appearance for a more visually appealing experience.</li>
+                </ul>
+              </div>
+              <div class="t-item stagger-item">
+                <div class="t-date">September 10, 2024</div>
+                <div class="t-role">Introduction to JavaScript <a
+                    href="https://drive.google.com/file/d/1UeD-bGB8G39Sb-Tx1fNgF_Yw-1h-q2sC/view?usp=drive_link"
+                    target="_blank" rel="noopener" class="t-link-icon"><i class="bi bi-link-45deg"></i></a></div>
+                <ul class="t-list">
+                  <li>A core programming language used to build interactive and dynamic web applications.</li>
+                  <li>Covers fundamental programming concepts, DOM manipulation, and logic execution.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cert-label cert-label--spaced">TRAININGS &amp; SEMINARS</div>
+            <div class="timeline">
+              <div class="t-item stagger-item">
+                <div class="t-date">January 14, 2018</div>
+                <div class="t-role">MANA Millennium Technical School (Training) <span class="t-link">🔗</span></div>
+                <ul class="t-list">
+                  <li>Gave me essential skills for work and everyday life.</li>
+                  <li>Helped me feel more capable and confident navigating a digital world.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="resume-download">
+          <a href="assets/docs/resume.pdf" class="btn btn-ghost" download>↓ download full resume (pdf)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="term reveal">
+      <div class="term-bar term-bar--finder">
+        <span class="term-path" style="margin-left:0;">Macintosh HD / projects</span>
+        <div class="view-toggle">
+          <button type="button" class="view-btn active" aria-label="Grid view">▦</button>
+          <button type="button" class="view-btn" aria-label="List view">☰</button>
+        </div>
+      </div>
+      <div class="term-body">
+        <div class="cmd"><span class="p">$</span> ls -la ./projects --preview</div>
+        <div class="proj-grid">
+          <div class="proj-card stagger-item">
+            <div class="proj-preview" style="background:linear-gradient(135deg,#0f2e22,#163d2c);">
+              <span class="proj-idx-mark">01</span>GIYA.3D
+            </div>
+            <div class="proj-body">
+              <div class="proj-name">GIYA — Interactive 3D Campus Map</div>
+              <div class="proj-desc">Interactive 3D campus mapping app with Three.js and GLB building models, backed by
+                Supabase.</div>
+              <div class="proj-tags"><span class="tag">Three.js</span><span class="tag">Supabase</span><span
+                  class="tag">3D Web</span></div>
+            </div>
+          </div>
+          <div class="proj-card stagger-item">
+            <div class="proj-preview" style="background:linear-gradient(135deg,#1a2540,#243259);">
+              <span class="proj-idx-mark">02</span>ALIGNMATE.APP
+            </div>
+            <div class="proj-body">
+              <div class="proj-name">
+                <span>AlignMate — Posture Assessment</span>
+                <a href="https://alignmate-commission.vercel.app/" target="_blank" rel="noopener noreferrer" class="proj-btn" id="alignmateLiveBtn">
+                  <span>Live Demo</span>
+                  <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+              </div>
+              <div class="proj-desc">Mobile app for ROTC cadet posture evaluation using AI pose estimation and scoring.
+              </div>
+              <div class="proj-tags"><span class="tag">React/Vite</span><span class="tag">YOLOv8 Pose</span><span
+                  class="tag">Supabase</span></div>
+            </div>
+          </div>
+          <div class="proj-card stagger-item">
+            <div class="proj-preview" style="background:linear-gradient(135deg,#3a2a15,#4d3818);">
+              <span class="proj-idx-mark">03</span>INFRATRACK.SYS
+            </div>
+            <div class="proj-body">
+              <div class="proj-name">
+                <span>InfraTrack — Project Tracker</span>
+                <a href="https://ecopms-web.vercel.app/" target="_blank" rel="noopener noreferrer" class="proj-btn" id="infratrackLiveBtn">
+                  <span>Live Demo</span>
+                  <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+              </div>
+              <div class="proj-desc">Infrastructure monitoring dashboard for university construction projects, with
+                budget and timeline tracking.</div>
+              <div class="proj-tags"><span class="tag">Supabase</span><span class="tag">Vercel</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="term reveal">
+      <div class="term-bar term-bar--chat">
+        <div class="chat-avatar">JA</div>
+        <div class="chat-info">
+          <div class="chat-name">Jhon Leovil</div>
+          <div class="chat-status"><span class="status-dot"></span>Active now</div>
+        </div>
+        <span class="term-path">~/contact</span>
+      </div>
+      <div class="term-body">
+        <div class="cmd"><span class="p">$</span> cat contact.info</div>
+        <div class="contact-single">
+          <div>
+            <p class="contact-note">Prefer email or a quick call? Reach me directly — I usually reply within a day.</p>
+            <div class="contact-links">
+              <div class="clink stagger-item"><span class="k">email</span><a href="mailto:jhonleovil@gmail.com"
+                  id="emailLink">jhonleovil@gmail.com<span class="copy-toast" id="copyToast">copied ✓</span></a></div>
+              <div class="clink stagger-item"><span class="k">phone</span><a href="tel:+639916082996">+63 991 608
+                  2996</a></div>
+              <div class="clink stagger-item"><span class="k">linkedin</span><a
+                  href="https://linkedin.com/in/jhon-leovil-avelino" target="_blank"
+                  rel="noopener">in/jhon-leovil-avelino</a></div>
+            </div>
+          </div>
+
+          <div class="mini-term stagger-item" id="miniTerm">
+            <div class="mini-term-bar">
+              <span class="mini-term-path">~/terminal</span>
+              <div class="mini-term-dots"><span></span><span></span><span></span></div>
+            </div>
+            <div class="mini-term-body">
+              <div class="mini-cmd"><span class="p">$</span> npm run build</div>
+              <div class="mini-line">&gt; Building portfolio...</div>
+              <div class="mini-line ok"><span class="ok-mark">✓</span>Compiling assets</div>
+              <div class="mini-line ok"><span class="ok-mark">✓</span>Optimizing images</div>
+              <div class="mini-line ok"><span class="ok-mark">✓</span>Generating bundles</div>
+              <div class="mini-line ok"><span class="ok-mark">✓</span>Build completed</div>
+              <div class="mini-ready">✨ Ready to deploy!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year">2026</span> jhon.avelino — built with care, running on coffee<span class="cursor"
+      style="margin-left:6px;height:12px;"></span>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
