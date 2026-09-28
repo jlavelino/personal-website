@@ -260,7 +260,7 @@ if (backTop) {
   }
 })();
 
-// Unified Project Gallery Lightbox (AlignMate & InfraTrack)
+// Unified Project Gallery Lightbox (AlignMate, InfraTrack, & PickleBook)
 (function initProjectLightbox() {
   const galleries = {
     alignmate: {
@@ -280,6 +280,19 @@ if (backTop) {
         { src: 'assets/images/InfraTrack/2.png', caption: 'Project Milestones, Progress (28%) & Variation Orders' },
         { src: 'assets/images/InfraTrack/3.png', caption: 'New Project Proposal & Budget Allocation Form' },
         { src: 'assets/images/InfraTrack/4.png', caption: 'Project Discussion, Architect Remarks & Activity Feed' },
+      ]
+    },
+    picklebook: {
+      name: 'PickleBook — Court Reservation & Customer Services',
+      images: [
+        { src: 'assets/images/PickleBook/1.png', caption: 'Interactive Calendar — Date & Time Slot Availability' },
+        { src: 'assets/images/PickleBook/2.png', caption: 'Court Selection — Real-Time Rates & Hourly Booking' },
+        { src: 'assets/images/PickleBook/3.png', caption: 'Equipment Rental — Standard & Premium Paddles' },
+        { src: 'assets/images/PickleBook/4.png', caption: 'Court-Side Refreshments — Pre-Order Snacks & Drinks' },
+        { src: 'assets/images/PickleBook/5.png', caption: 'Transparent Booking Summary & Order Breakdown' },
+        { src: 'assets/images/PickleBook/6.png', caption: 'Player Registration & Venue Coordination' },
+        { src: 'assets/images/PickleBook/7.png', caption: 'Secure Instant Checkout — GCash & Maya via PayMongo' },
+        { src: 'assets/images/PickleBook/8.png', caption: 'Confirmed Match Pass with Fast Check-in QR Code' },
       ]
     }
   };
@@ -404,6 +417,20 @@ if (backTop) {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openGallery('infratrack', 0);
+      }
+    });
+  }
+
+  const picklebookTrigger = document.getElementById('picklebookGalleryTrigger');
+  if (picklebookTrigger) {
+    picklebookTrigger.addEventListener('click', e => {
+      e.stopPropagation();
+      openGallery('picklebook', 0);
+    });
+    picklebookTrigger.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openGallery('picklebook', 0);
       }
     });
   }
